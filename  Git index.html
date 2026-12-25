@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VATHIX | منصة عبد الفتاح الأشقر للأسواق المالية والاستثمار</title>
+    <!-- SEO الأساسي -->
+    <meta name="description" content="منصة VATHIX بإشراف عبد الفتاح الأشقر لمتابعة أسعار الذهب، العملات الأجنبية، النفط، المؤشرات، وأكثر من 58 سلعة عالمية مع رسوم بيانية تفاعلية وتحليل بالذكاء الاصطناعي وربط مباشر مع Binance.">
+    <meta name="keywords" content="VATHIX, عبد الفتاح الأشقر, أسعار الذهب اليوم, أسعار العملات, تحليل فني, بايننس, تداول, أسواق مالية, TradingView">
+    <meta name="author" content="عبد الفتاح الأشقر">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://vathix.com/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="ar_AR">
+    <meta property="og:site_name" content="VATHIX">
+    <meta property="og:title" content="VATHIX | منصة عبد الفتاح الأشقر للأسواق المالية والاستثمار">
+    <meta property="og:description" content="متابعة حية لأكثر من 58 سلعة، رسوم TradingView تفاعلية، مساعد ذكاء اصطناعي للتحليل، وأهم الأخبار الاقتصادية.">
+    <meta property="og:url" content="https://vathix.com/">
+
+    <!-- Schema.org -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "VATHIX",
+      "alternateName": "منصة عبد الفتاح الأشقر للأسواق المالية",
+      "url": "https://vathix.com/",
+      "inLanguage": "ar",
+      "publisher": {
+        "@type": "Person",
+        "name": "عبد الفتاح الأشقر"
+      }
+    }
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-primary: #07090e;
+            --bg-secondary: #0d111a;
+            --bg-glass: rgba(19, 25, 38, 0.72);
+            --bg-glass-hover: rgba(28, 36, 54, 0.85);
+            --gold-primary: #e5b84b;
+            --gold-light: #fce39c;
+            --gold-dark: #b38728;
+            --gold-gradient: linear-gradient(135deg, #fce39c 0%, #e5b84b 50%, #b38728 100%);
+            --green: #10b981;
+            --green-glow: rgba(16, 185, 129, 0.15);
+            --red: #ef4444;
+            --red-glow: rgba(239, 68, 68, 0.15);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-glass: rgba(255, 255, 255, 0.08);
+            --border-gold: rgba(229, 184, 75, 0.35);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'IBM Plex Sans Arabic', 'Cairo', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            line-height: 1.7;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 15% 10%, rgba(229, 184, 75, 0.06) 0%, transparent 40%),
+                radial-gradient(circle at 85% 30%, rgba(16, 185, 129, 0.04) 0%, transparent 40%);
+        }
+
+        /* شريط الأسعار الفاخر */
+        .ticker-bar {
+            background: #040508;
+            border-bottom: 1px solid var(--border-glass);
+            padding: 10px 0;
+            overflow: hidden;
+            position: relative;
+            z-index: 1001;
+        }
+
+        .ticker-track {
+            display: flex;
+            width: max-content;
+            animation: scrollTicker 35s linear infinite;
+        }
+
+        .ticker-track:hover {
+            animation-play-state: paused;
+        }
+
+        .ticker-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0 30px;
+            border-left: 1px solid var(--border-glass);
+            font-size: 0.88rem;
+            font-weight: 600;
+        }
+
+        .ticker-symbol { color: var(--gold-primary); }
+        .up { color: var(--green); }
+        .down { color: var(--red); }
+
+        @keyframes scrollTicker {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(50%); }
+        }
+
+        /* الهيدر الزجاجي */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(7, 9, 14, 0.85);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--border-glass);
+            padding: 16px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: var(--gold-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #07090e;
+            font-size: 1.3rem;
+            box-shadow: 0 0 20px rgba(229, 184, 75, 0.3);
+        }
+
+        .brand-text {
+            font-family: 'Cairo', sans-serif;
+            font-size: 1.85rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            color: var(--text-main);
+        }
+
+        .brand-text span {
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--gold-light);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold-gradient);
+            transition: 0.3s;
+        }
+
+        nav a:hover::after, nav a.active::after {
+            width: 100%;
+        }
+
+        .executive-badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(90deg, rgba(229, 184, 75, 0.12), rgba(229, 184, 75, 0.03));
+            border: 1px solid var(--border-gold);
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--gold-light);
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* القسم الافتتاحي الفاخر */
+        .hero {
+            padding: 90px 6% 70px;
+            position: relative;
+            border-bottom: 1px solid var(--border-glass);
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 50px;
+            align-items: center;
+            max-width: 1500px;
+            margin: auto;
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(229, 184, 75, 0.1);
+            border: 1px solid var(--border-gold);
+            color: var(--gold-primary);
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Cairo', sans-serif;
+            font-size: 3.3rem;
+            font-weight: 900;
+            line-height: 1.25;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.15rem;
+            margin-bottom: 35px;
+            max-width: 620px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn-gold {
+            background: var(--gold-gradient);
+            color: #07090e;
+            padding: 14px 32px;
+            border-radius: 10px;
+            font-weight: 800;
+            text-decoration: none;
+            font-size: 1rem;
+            box-shadow: 0 10px 25px rgba(229, 184, 75, 0.25);
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(229, 184, 75, 0.4);
+        }
+
+        .btn-glass {
+            background: var(--bg-glass);
+            color: var(--text-main);
+            border: 1px solid var(--border-glass);
+            padding: 14px 32px;
+            border-radius: 10px;
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 1rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .btn-glass:hover {
+            border-color: var(--gold-primary);
+            color: var(--gold-light);
+        }
+
+        /* بطاقة المؤسس في الهيرو */
+        .founder-spotlight {
+            background: var(--bg-glass);
+            border: 1px solid var(--border-gold);
+            border-radius: 20px;
+            padding: 35px;
+            backdrop-filter: blur(16px);
+            position: relative;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .founder-spotlight::before {
+            content: '"';
+            position: absolute;
+            top: 15px;
+            left: 25px;
+            font-size: 5rem;
+            font-family: serif;
+            color: rgba(229, 184, 75, 0.15);
+            line-height: 1;
+        }
+
+        .founder-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .founder-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--gold-gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            color: #07090e;
+            font-weight: 900;
+        }
+
+        .founder-title h3 {
+            font-size: 1.25rem;
+            color: var(--gold-light);
+        }
+
+        .founder-title span {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .founder-quote {
+            color: #cbd5e1;
+            font-size: 0.98rem;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .stats-mini {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            border-top: 1px solid var(--border-glass);
+            padding-top: 18px;
+            text-align: center;
+        }
+
+        .stats-mini div strong {
+            display: block;
+            color: var(--gold-primary);
+            font-size: 1.2rem;
+            font-weight: 800;
+        }
+
+        .stats-mini div span {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        /* الحاوية الرئيسية */
+        .main-wrapper {
+            max-width: 1500px;
+            margin: auto;
+            padding: 60px 6%;
+        }
+
+        .section-title-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 35px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .section-title-bar h2 {
+            font-family: 'Cairo', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            position: relative;
+            padding-right: 18px;
+        }
+
+        .section-title-bar h2::before {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 6px;
+            bottom: 6px;
+            width: 5px;
+            background: var(--gold-gradient);
+            border-radius: 4px;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-top: 5px;
+            padding-right: 18px;
+        }
+
+        /* أزرار التصفية */
+        .filter-pills {
+            display: flex;
+            gap: 10px;
+            background: var(--bg-secondary);
+            padding: 6px;
+            border-radius: 12px;
+            border: 1px solid var(--border-glass);
+            flex-wrap: wrap;
+        }
+
+        .pill-btn {
+            background: transparent;
+            color: var(--text-muted);
+            border: none;
+            padding: 9px 20px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .pill-btn.active {
+            background: var(--gold-gradient);
+            color: #07090e;
+        }
+
+        /* بطاقات الأسواق الفاخرة مع رسم بياني مصغر SVG */
+        .markets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-bottom: 70px;
+        }
+
+        .pro-card {
+            background: var(--bg-glass);
+            border: 1px solid var(--border-glass);
+            border-radius: 16px;
+            padding: 24px;
+            backdrop-filter: blur(12px);
+            transition: all 0.35s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pro-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--border-gold);
+            background: var(--bg-glass-hover);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .pro-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .asset-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .asset-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-glass);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .asset-title {
+            font-weight: 700;
+            font-size: 1.08rem;
+        }
+
+        .asset-code {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            letter-spacing: 0.5px;
+        }
+
+        .badge-change {
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .badge-up { background: var(--green-glow); color: var(--green); border: 1px solid rgba(16, 185, 129, 0.3); }
+        .badge-down { background: var(--red-glow); color: var(--red); border: 1px solid rgba(239, 68, 68, 0.3); }
+
+        .pro-card-mid {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-top: 10px;
+        }
+
+        .price-val {
+            font-family: 'Cairo', sans-serif;
+            font-size: 1.95rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
+        .price-sub {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        .sparkline {
+            width: 110px;
+            height: 42px;
+        }
+
+        /* القسم التحليلي والأدوات */
+        .editorial-layout {
+            display: grid;
+            grid-template-columns: 1.85fr 1.15fr;
+            gap: 35px;
+        }
+
+        .analysis-article {
+            background: var(--bg-glass);
+            border: 1px solid var(--border-glass);
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 24px;
+            transition: 0.3s;
+        }
+
+        .analysis-article:hover {
+            border-color: var(--border-gold);
+        }
+
+        .article-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .cat-label {
+            background: rgba(229, 184, 75, 0.14);
+            color: var(--gold-primary);
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        .sentiment-pill {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--green);
+        }
+
+        .analysis-article h3 {
+            font-family: 'Cairo', sans-serif;
+            font-size: 1.35rem;
+            margin-bottom: 10px;
+            color: var(--text-main);
+        }
+
+        .analysis-article p {
+            color: var(--text-muted);
+            font-size: 0.96rem;
+            margin-bottom: 18px;
+        }
+
+        .article-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--border-glass);
+            padding-top: 14px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .author-tag {
+            color: var(--gold-light);
+            font-weight: 600;
+        }
+
+        /* الشريط الجانبي: محول العملات + المفكرة الاقتصادية */
+        .sidebar-widget {
+            background: var(--bg-glass);
+            border: 1px solid var(--border-gold);
+            border-radius: 18px;
+            padding: 28px;
+            margin-bottom: 28px;
+            backdrop-filter: blur(14px);
+        }
+
+        .widget-title {
+            font-family: 'Cairo', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--gold-light);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .input-box {
+            margin-bottom: 16px;
+        }
+
+        .input-box label {
+            display: block;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .input-box input, .input-box select {
+            width: 100%;
+            background: var(--bg-primary);
+            border: 1px solid var(--border-glass);
+            color: var(--text-main);
+            padding: 13px 15px;
+            border-radius: 10px;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .input-box input:focus, .input-box select:focus {
+            border-color: var(--gold-primary);
+        }
+
+        .result-display {
+            background: linear-gradient(135deg, rgba(229, 184, 75, 0.15), rgba(179, 135, 40, 0.05));
+            border: 1px solid var(--border-gold);
+            border-radius: 12px;
+            padding: 18px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .result-display span {
+            display: block;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .result-display strong {
+            font-family: 'Cairo', sans-serif;
+            font-size: 1.65rem;
+            color: var(--gold-light);
+        }
+
+        /* المفكرة الاقتصادية */
+        .calendar-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-glass);
+        }
+
+        .calendar-item:last-child { border-bottom: none; }
+
+        .event-title {
+            font-size: 0.92rem;
+            font-weight: 600;
+        }
+
+        .event-time {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .impact-high {
+            background: var(--red-glow);
+            color: var(--red);
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .impact-med {
+            background: rgba(229, 184, 75, 0.15);
+            color: var(--gold-primary);
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        /* الفوتر الفاخر */
+        footer {
+            background: #040508;
+            border-top: 1px solid var(--border-glass);
+            padding: 60px 6% 30px;
+            margin-top: 50px;
+        }
+
+        .footer-grid {
+            max-width: 1500px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 40px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid var(--border-glass);
+        }
+
+        .footer-desc {
+            color: var(--text-muted);
+            margin-top: 15px;
+            font-size: 0.95rem;
+            max-width: 420px;
+        }
+
+        .footer-col h4 {
+            color: var(--gold-light);
+            margin-bottom: 16px;
+            font-size: 1.1rem;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.92rem;
+            transition: 0.3s;
+        }
+
+        .footer-col a:hover {
+            color: var(--gold-primary);
+        }
+
+        .footer-bottom {
+            max-width: 1500px;
+            margin: 25px auto 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        @media (max-width: 1024px) {
+            .hero { grid-template-columns: 1fr; padding-top: 50px; }
+            .editorial-layout { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+            nav ul { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- شريط الأسعار المتحرك -->
+    <div class="ticker-bar">
+        <div class="ticker-track">
+            <div class="ticker-item"><span class="ticker-symbol">XAU/USD الذهب</span> <span>$2,748.20</span> <span class="up">▲ +1.34%</span></div>
+            <div class="ticker-item"><span class="ticker-symbol">EUR/USD اليورو</span> <span>1.0848</span> <span class="down">▼ -0.15%</span></div>
+            <div class="ticker-item"><span class="ticker-symbol">BRENT نفط برنت</span> <span>$76.45</span> <span class="up">▲ +0.92%</span></div>
+            <div class="ticker-item"><span class="ticker-symbol">US100 ناسداك</span> <span>20,450.00</span> <span class="up">▲ +1.18%</span></div>
+            <div class="ticker-item"><span class="ticker-symbol">XAG/USD الفضة</span> <span>$33.92</span> <span class="up">▲ +2.25%</span></div>
+            <div class="ticker-item"><span class="ticker-symbol">GBP/USD الإسترليني</span> <span>1.2985</span> <span class="up">▲ +0.12%</span></div>
+            <!-- تكرار لاستمرارية الحركة بسلاسة -->
+            <div class="ticker-item"><span class="ticker-symbol">XAU/USD الذهب</span> <span>$2,748.20</span> <span class="up">▲ +1.34%</span></div>
+            <div class="ticker-item"><span class="ticker-symbol">EUR/USD اليورو</span> <span>1.0848</span> <span class="down">▼ -0.15%</span></div>
+            <div class="ticker-item"><span class="ticker-symbol">BRENT نفط برنت</span> <span>$76.45</span> <span class="up">▲ +0.92%</span></div>
+            <div class="ticker-item"><span class="ticker-symbol">US100 ناسداك</span> <span>20,450.00</span> <span class="up">▲ +1.18%</span></div>
+        </div>
+    </div>
+
+    <!-- الهيدر -->
+    <header>
+        <a href="#" class="brand">
+            <div class="brand-icon"><i class="fa-solid fa-crown"></i></div>
+            <div class="brand-text">VATH<span>IX</span></div>
+        </a>
+        <nav>
+            <ul>
+                <li><a href="#markets" class="active">الأسواق الحية</a></li>
+                <li><a href="#metals">الذهب والمعادن</a></li>
+                <li><a href="#currencies">تحليل العملات</a></li>
+                <li><a href="#analysis">رؤى اقتصادية</a></li>
+                <li><a href="#tools">أدوات المستثمر</a></li>
+            </ul>
+        </nav>
+        <div class="executive-badge">
+            <i class="fa-solid fa-award"></i>
+            <span>المؤسس: عبد الفتاح الأشقر</span>
+        </div>
+    </header>
+
+    <!-- القسم الافتتاحي -->
+    <section class="hero">
+        <div>
+            <div class="hero-tag">
+                <i class="fa-solid fa-bolt"></i> منصة التحليل المالي والاقتصادي المتقدمة
+            </div>
+            <h1>قراءة احترافية لحركة <span>الذهب والأسواق العالمية</span></h1>
+            <p>نضع بين يديك أدق البيانات اللحظية للسلع، العملات الأجنبية، ومؤشرات البورصة العالمية، مدعومة بتحليلات فنية واستراتيجية بإشراف <strong>عبد الفتاح الأشقر</strong>.</p>
+            <div class="hero-actions">
+                <a href="#markets" class="btn-gold">متابعة الأسعار المباشرة</a>
+                <a href="#analysis" class="btn-glass">تصفح التحليلات الفنية</a>
+            </div>
+        </div>
+
+        <!-- بطاقة المؤسس -->
+        <div class="founder-spotlight">
+            <div class="founder-header">
+                <div class="founder-avatar">ع أ</div>
+                <div class="founder-title">
+                    <h3>عبد الفتاح الأشقر</h3>
+                    <span>مؤسس ومحلل أسواق مالية — VATHIX</span>
+                </div>
+            </div>
+            <p class="founder-quote">
+                "في أسواق المال، المعلومة الدقيقة في التوقيت الصحيح هي الفارق الحقيقي. صُممت منصة VATHIX لتكون مرجعك الأول لفهم اتجاهات السيولة والذهب والعملات بوضوح وموضوعية."
+            </p>
+            <div class="stats-mini">
+                <div>
+                    <strong>+25</strong>
+                    <span>مؤشر وسلعة</span>
+                </div>
+                <div>
+                    <strong>24/7</strong>
+                    <span>تغطية الأسواق</span>
+                </div>
+                <div>
+                    <strong>100%</strong>
+                    <span>تحليل احترافي</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- القسم الرئيسي -->
+    <div class="main-wrapper" id="markets">
+        <div class="section-title-bar">
+            <div>
+                <h2>نبض الأسواق والسلع العالمية</h2>
+                <p class="section-subtitle">أسعار استرشادية محدثة للذهب، العملات الرئيسية، الطاقة، ومؤشرات الأسهم</p>
+            </div>
+            <div class="filter-pills">
+                <button class="pill-btn active" onclick="filterAssets('all', this)">جميع الأسواق</button>
+                <button class="pill-btn" onclick="filterAssets('metals', this)">الذهب والمعادن</button>
+                <button class="pill-btn" onclick="filterAssets('currencies', this)">العملات</button>
+                <button class="pill-btn" onclick="filterAssets('stocks', this)">الأسهم والنفط</button>
+            </div>
+        </div>
+
+        <!-- شبكة البطاقات -->
+        <div class="markets-grid">
+            <!-- الذهب -->
+            <div class="pro-card" data-type="metals" id="metals">
+                <div class="pro-card-top">
+                    <div class="asset-info">
+                        <div class="asset-icon" style="color: var(--gold-primary);"><i class="fa-solid fa-coins"></i></div>
+                        <div>
+                            <div class="asset-title">أونصة الذهب الفوري</div>
+                            <div class="asset-code">XAU / USD</div>
+                        </div>
+                    </div>
+                    <span class="badge-change badge-up">+1.34% ▲</span>
+                </div>
+                <div class="pro-card-mid">
+                    <div>
+                        <div class="price-val">$2,748.20</div>
+                        <div class="price-sub">التغير اليومي: +$36.40</div>
+                    </div>
+                    <svg class="sparkline" viewBox="0 0 100 40">
+                        <polyline fill="none" stroke="#10b981" stroke-width="2.5" points="0,35 20,30 40,32 60,18 80,15 100,5" />
+                    </svg>
+                </div>
+            </div>
+
+            <!-- الفضة -->
+            <div class="pro-card" data-type="metals">
+                <div class="pro-card-top">
+                    <div class="asset-info">
+                        <div class="asset-icon" style="color: #e2e8f0;"><i class="fa-solid fa-gem"></i></div>
+                        <div>
+                            <div class="asset-title">أونصة الفضة</div>
+                            <div class="asset-code">XAG / USD</div>
+                        </div>
+                    </div>
+                    <span class="badge-change badge-up">+2.25% ▲</span>
+                </div>
+                <div class="pro-card-mid">
+                    <div>
+                        <div class="price-val">$33.92</div>
+                        <div class="price-sub">التغير اليومي: +$0.75</div>
+                    </div>
+                    <svg class="sparkline" viewBox="0 0 100 40">
+                        <polyline fill="none" stroke="#10b981" stroke-width="2.5" points="0,38 25,28 50,24 75,12 100,4" />
+                    </svg>
+                </div>
+            </div>
+
+            <!-- اليورو دولار -->
+            <div class="pro-card" data-type="currencies" id="currencies">
+                <div class="pro-card-top">
+                    <div class="asset-info">
+                        <div class="asset-icon" style="color: #38bdf8;"><i class="fa-solid fa-euro-sign"></i></div>
+                        <div>
+                            <div class="asset-title">اليورو / دولار أمريكي</div>
+                            <div class="asset-code">EUR / USD</div>
+                        </div>
+                    </div>
+                    <span class="badge-change badge-down">-0.15% ▼</span>
+                </div>
+                <div class="pro-card-mid">
+                    <div>
+                        <div class="price-val">1.0848</div>
+                        <div class="price-sub">التغير اليومي: -0.0016</div>
+                    </div>
+                    <svg class="sparkline" viewBox="0 0 100 40">
+                        <polyline fill="none" stroke="#ef4444" stroke-width="2.5" points="0,8 20,14 45,12 70,26 100,34" />
+                    </svg>
+                </div>
+            </div>
+
+            <!-- نفط برنت -->
+            <div class="pro-card" data-type="stocks">
+                <div class="pro-card-top">
+                    <div class="asset-info">
+                        <div class="asset-icon" style="color: #fb923c;"><i class="fa-solid fa-fire-flame-simple"></i></div>
+                        <div>
+                            <div class="asset-title">خام برنت القياسي</div>
+                            <div class="asset-code">BRENT CRUDE</div>
+                        </div>
+                    </div>
+                    <span class="badge-change badge-up">+0.92% ▲</span>
+                </div>
+                <div class="pro-card-mid">
+                    <div>
+                        <div class="price-val">$76.45</div>
+                        <div class="price-sub">التغير اليومي: +$0.70</div>
+                    </div>
+                    <svg class="sparkline" viewBox="0 0 100 40">
+                        <polyline fill="none" stroke="#10b981" stroke-width="2.5" points="0,30 30,26 55,29 80,14 100,8" />
+                    </svg>
+                </div>
+            </div>
+
+            <!-- ناسداك -->
+            <div class="pro-card" data-type="stocks">
+                <div class="pro-card-top">
+                    <div class="asset-info">
+                        <div class="asset-icon" style="color: var(--green);"><i class="fa-solid fa-chart-area"></i></div>
+                        <div>
+                            <div class="asset-title">مؤشر ناسداك 100</div>
+                            <div class="asset-code">NASDAQ / US100</div>
+                        </div>
+                    </div>
+                    <span class="badge-change badge-up">+1.18% ▲</span>
+                </div>
+                <div class="pro-card-mid">
+                    <div>
+                        <div class="price-val">20,450.00</div>
+                        <div class="price-sub">التغير اليومي: +238.50</div>
+                    </div>
+                    <svg class="sparkline" viewBox="0 0 100 40">
+                        <polyline fill="none" stroke="#10b981" stroke-width="2.5" points="0,34 25,25 50,20 75,16 100,6" />
+                    </svg>
+                </div>
+            </div>
+
+            <!-- الجنيه الإسترليني -->
+            <div class="pro-card" data-type="currencies">
+                <div class="pro-card-top">
+                    <div class="asset-info">
+                        <div class="asset-icon" style="color: #c084fc;"><i class="fa-solid fa-sterling-sign"></i></div>
+                        <div>
+                            <div class="asset-title">الجنيه الإسترليني / دولار</div>
+                            <div class="asset-code">GBP / USD</div>
+                        </div>
+                    </div>
+                    <span class="badge-change badge-up">+0.12% ▲</span>
+                </div>
+                <div class="pro-card-mid">
+                    <div>
+                        <div class="price-val">1.2985</div>
+                        <div class="price-sub">التغير اليومي: +0.0015</div>
+                    </div>
+                    <svg class="sparkline" viewBox="0 0 100 40">
+                        <polyline fill="none" stroke="#10b981" stroke-width="2.5" points="0,28 25,30 50,22 75,18 100,12" />
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- التحليلات والأدوات -->
+        <div class="editorial-layout" id="analysis">
+            <!-- العمود الأيمن: التحليلات الاقتصادية -->
+            <div>
+                <div class="section-title-bar">
+                    <div>
+                        <h2>التحليلات الفنية والأخبار الاقتصادية</h2>
+                        <p class="section-subtitle">تقارير حصرية وقراءات معمقة لحركة الأسواق</p>
+                    </div>
+                </div>
+
+                <article class="analysis-article">
+                    <div class="article-header">
+                        <span class="cat-label">تحليل الذهب والمعادن</span>
+                        <span class="sentiment-pill"><i class="fa-solid fa-arrow-trend-up"></i> نظرة شرائية إيجابية</span>
+                    </div>
+                    <h3>خارطة طريق الذهب: مستويات المقاومة القادمة في ظل تحولات السياسة النقدية</h3>
+                    <p>يواصل المعدن الأصفر تماسكه أعلى مناطق الدعم المحورية، مدفوعاً بزيادة مشتريات البنوك المركزية وتزايد الطلب التحوطي. نراقب في هذا التقرير أهم نقاط الدخول والخروج الفنية للأسبوع الحالي...</p>
+                    <div class="article-footer">
+                        <span class="author-tag"><i class="fa-solid fa-pen-nib"></i> بقلم: عبد الفتاح الأشقر</span>
+                        <span>تحديث اليوم • قراءة 4 دقائق</span>
+                    </div>
+                </article>
+
+                <article class="analysis-article">
+                    <div class="article-header">
+                        <span class="cat-label">أسواق العملات (الفوركس)</span>
+                        <span style="color: var(--gold-primary); font-size: 0.8rem; font-weight: 700;"><i class="fa-solid fa-scale-balanced"></i> ترقب بيانات التضخم</span>
+                    </div>
+                    <h3>مؤشر الدولار الأمريكي أمام اختبار حاسم قبل صدور بيانات سوق العمل</h3>
+                    <p>تتجه أنظار المتداولين نحو البيانات الاقتصادية الأمريكية لتحديد مسار أسعار الفائدة، مما يضع أزواج اليورو والين الياباني أمام موجة تقلبات مرتقبة...</p>
+                    <div class="article-footer">
+                        <span class="author-tag"><i class="fa-solid fa-chart-pie"></i> وحدة أبحاث VATHIX</span>
+                        <span>منذ 3 ساعات • قراءة 3 دقائق</span>
+                    </div>
+                </article>
+
+                <article class="analysis-article">
+                    <div class="article-header">
+                        <span class="cat-label">البورصة والأسهم العالمية</span>
+                        <span class="sentiment-pill"><i class="fa-solid fa-arrow-trend-up"></i> زخم صعودي</span>
+                    </div>
+                    <h3>قطاع التكنولوجيا والذكاء الاصطناعي يقود مؤشرات وول ستريت لمستويات قياسية</h3>
+                    <p>أظهرت النتائج الفصلية للشركات الكبرى نمواً يفوق التوقعات، الأمر الذي عزز شهية المخاطرة لدى المستثمرين ودفع مؤشر ناسداك لتسجيل مكاسب قوية...</p>
+                    <div class="article-footer">
+                        <span class="author-tag"><i class="fa-solid fa-newspaper"></i> قسم الأخبار الاقتصادية</span>
+                        <span>منذ 5 ساعات • قراءة 3 دقائق</span>
+                    </div>
+                </article>
+            </div>
+
+            <!-- العمود الأيسر: أدوات المستثمر -->
+            <aside id="tools">
+                <!-- محول العملات -->
+                <div class="sidebar-widget">
+                    <div class="widget-title">
+                        <i class="fa-solid fa-coins"></i> حاسبة تحويل العملات الفورية
+                    </div>
+                    <div class="input-box">
+                        <label>المبلغ المراد تحويله</label>
+                        <input type="number" id="calcAmount" value="1000" oninput="runConverter()">
+                    </div>
+                    <div class="input-box">
+                        <label>من العملة</label>
+                        <select id="calcFrom" onchange="runConverter()">
+                            <option value="USD">دولار أمريكي (USD)</option>
+                            <option value="EUR">يورو أوروبي (EUR)</option>
+                            <option value="GBP">جنيه إسترليني (GBP)</option>
+                            <option value="SAR">ريال سعودي (SAR)</option>
+                            <option value="AED">درهم إماراتي (AED)</option>
+                            <option value="JOD">دينار أردني (JOD)</option>
+                        </select>
+                    </div>
+                    <div class="input-box">
+                        <label>إلى العملة</label>
+                        <select id="calcTo" onchange="runConverter()">
+                            <option value="EUR">يورو أوروبي (EUR)</option>
+                            <option value="USD">دولار أمريكي (USD)</option>
+                            <option value="GBP">جنيه إسترليني (GBP)</option>
+                            <option value="SAR">ريال سعودي (SAR)</option>
+                            <option value="AED">درهم إماراتي (AED)</option>
+                            <option value="JOD">دينار أردني (JOD)</option>
+                        </select>
+                    </div>
+                    <div class="result-display">
+                        <span>القيمة التقديرية</span>
+                        <strong id="calcResult">922.00 EUR</strong>
+                    </div>
+                </div>
+
+                <!-- المفكرة الاقتصادية -->
+                <div class="sidebar-widget">
+                    <div class="widget-title">
+                        <i class="fa-solid fa-calendar-days"></i> أبرز أحداث المفكرة الاقتصادية
+                    </div>
+                    <div class="calendar-item">
+                        <div>
+                            <div class="event-title">قرار الفائدة الفيدرالي الأمريكي</div>
+                            <div class="event-time">USD • 21:00 بتوقيت مكة</div>
+                        </div>
+                        <span class="impact-high">تأثير مرتفع</span>
+                    </div>
+                    <div class="calendar-item">
+                        <div>
+                            <div class="event-title">مؤشر أسعار المستهلكين الأوروبي</div>
+                            <div class="event-time">EUR • 13:00 بتوقيت مكة</div>
+                        </div>
+                        <span class="impact-high">تأثير مرتفع</span>
+                    </div>
+                    <div class="calendar-item">
+                        <div>
+                            <div class="event-title">مخزونات النفط الأمريكي الخام</div>
+                            <div class="event-time">OIL • 17:30 بتوقيت مكة</div>
+                        </div>
+                        <span class="impact-med">تأثير متوسط</span>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- الفوتر -->
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <a href="#" class="brand">
+                    <div class="brand-icon"><i class="fa-solid fa-crown"></i></div>
+                    <div class="brand-text">VATH<span>IX</span></div>
+                </a>
+                <p class="footer-desc">
+                    منصة اقتصادية رائدة متخصصة في متابعة أسعار الذهب، العملات، السلع، ومؤشرات البورصة العالمية، مع تحليلات احترافية بإشراف المؤسس <strong>عبد الفتاح الأشقر</strong>.
+                </p>
+            </div>
+            <div class="footer-col">
+                <h4>أقسام المنصة</h4>
+                <ul>
+                    <li><a href="#markets">الأسعار المباشرة</a></li>
+                    <li><a href="#metals">سوق الذهب والفضة</a></li>
+                    <li><a href="#currencies">تحليل العملات الأجنبية</a></li>
+                    <li><a href="#analysis">المقالات والتقارير</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>معلومات وإدارة</h4>
+                <ul>
+                    <li><a href="#">المؤسس: عبد الفتاح الأشقر</a></li>
+                    <li><a href="#">سياسة الخصوصية</a></li>
+                    <li><a href="#">إخلاء المسؤولية المالية</a></li>
+                    <li><a href="#">تواصل مع الإدارة</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>جميع الحقوق محفوظة © 2026 منصة VATHIX — إدارة عبد الفتاح الأشقر</span>
+            <span>تنويه: البيانات والتحليلات لأغراض إعلامية وتحليلية فقط.</span>
+        </div>
+    </footer>
+
+    <script>
+        function filterAssets(type, btn) {
+            document.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            document.querySelectorAll('.pro-card').forEach(card => {
+                if (type === 'all' || card.getAttribute('data-type') === type) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        const fxRates = {
+            USD: 1,
+            EUR: 0.922,
+            GBP: 0.770,
+            SAR: 3.75,
+            AED: 3.6725,
+            JOD: 0.709
+        };
+
+        function runConverter() {
+            const val = parseFloat(document.getElementById('calcAmount').value) || 0;
+            const from = document.getElementById('calcFrom').value;
+            const to = document.getElementById('calcTo').value;
+
+            const usdVal = val / fxRates[from];
+            const finalVal = usdVal * fxRates[to];
+
+            document.getElementById('calcResult').innerText = `${finalVal.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ${to}`;
+        }
+    </script>
+</body>
+</html>
